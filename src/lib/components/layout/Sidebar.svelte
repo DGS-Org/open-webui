@@ -135,6 +135,7 @@
 	import DropdownMenu from '../common/DropdownMenu.svelte';
 	import CheckIcon from '../icons/Check.svelte';
 	import ChevronRight from '../icons/ChevronRight.svelte';
+	import ChevronUpDown from '../icons/ChevronUpDown.svelte';
 	import DropdownSub from '../common/DropdownSub.svelte';
 	import ArchiveBoxIcon from '../icons/ArchiveBox.svelte';
 	import GarbageBinIcon from '../icons/GarbageBin.svelte';
@@ -1738,8 +1739,8 @@
 			>
 				<div
 					class="sidebar {$mobile
-						? 'px-0.75 pt-1 pb-1 -mb-2'
-						: 'px-1 pt-0.5 pb-0.5'} flex shrink-0 justify-between space-x-1 text-base-600 dark:text-base-400 sticky top-0 z-10"
+						? 'px-1 pt-3 pb-2'
+						: 'px-1.5 pt-3 pb-2'} mb-1.5 flex shrink-0 items-center justify-between space-x-1 border-b border-base-100 dark:border-base-850/60 text-base-600 dark:text-base-400 sticky top-0 z-10"
 				>
 					<a
 						href="/"
@@ -1804,9 +1805,7 @@
 				{/if}
 
 				<div
-					class="relative flex flex-col flex-1 overflow-y-auto scrollbar-hidden space-y-1.5 {$mobile
-						? 'pt-1.5'
-						: ''} pb-2.5"
+					class="relative flex flex-col flex-1 overflow-y-auto scrollbar-hidden space-y-1.5 pb-2.5"
 					style:display={inboxOpened ? 'none' : undefined}
 					on:scroll={(e) => {
 						if (e.target.scrollTop === 0) {
@@ -2587,7 +2586,7 @@
 				</div>
 
 				<div
-					class="px-1 pt-1 pb-[max(0.375rem,calc(env(safe-area-inset-bottom)/2))] sticky bottom-0 z-10 -mt-2 sidebar"
+					class="px-1.5 pt-1.5 pb-[max(0.5rem,calc(env(safe-area-inset-bottom)/2))] sticky bottom-0 z-10 mt-1 border-t border-base-100 dark:border-base-850/60 sidebar"
 				>
 					{#if !inboxOpened && $selectedChatIds.size > 0}
 						<div
@@ -2655,12 +2654,12 @@
 								<svelte:fragment slot="sidebar">{@render sectionChecklist()}</svelte:fragment>
 								<button
 									type="button"
-									class=" flex items-center rounded-xl py-1.5 px-1.5 w-full hover:bg-base-100 dark:hover:bg-base-900 transition"
+									class=" flex items-center rounded-xl py-1.5 px-1.5 w-full text-start hover:bg-base-100 dark:hover:bg-base-900 transition"
 								>
-									<div class=" self-center me-3 relative flex-shrink-0">
+									<div class=" self-center me-2.5 relative flex-shrink-0">
 										<img
 											src={`${WEBUI_API_BASE_URL}/users/${$user?.id}/profile/image`}
-											class="size-5.5 object-cover rounded-full"
+											class="size-7 object-cover rounded-full"
 											alt={$i18n.t('Open User Profile Menu')}
 											aria-label={$i18n.t('Open User Profile Menu')}
 										/>
@@ -2677,7 +2676,17 @@
 											</div>
 										{/if}
 									</div>
-									<div class=" self-center font-normal truncate">{$user?.name}</div>
+									<div class="flex min-w-0 flex-1 flex-col self-center leading-tight">
+										<span class="font-medium truncate text-base-800 dark:text-base-200"
+											>{$user?.name}</span
+										>
+										{#if $user?.email}
+											<span class="text-[0.6875rem] truncate text-base-500 dark:text-base-400"
+												>{$user.email}</span
+											>
+										{/if}
+									</div>
+									<ChevronUpDown className="size-3.5 shrink-0 ms-1 text-base-400" strokeWidth="2" />
 								</button>
 							</UserMenu>
 						{/if}

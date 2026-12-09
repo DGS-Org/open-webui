@@ -135,7 +135,7 @@
 				<div>
 					<button
 						role="menuitem"
-						class="flex h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-xs w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none text-start"
+						class="flex h-8 items-center gap-2 rounded-xl px-2 text-xs w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none text-start"
 						type="button"
 						on:click={async () => {
 							show = false;
@@ -187,7 +187,7 @@
 						>
 							<button
 								role="menuitem"
-								class="flex flex-1 min-w-0 h-[1.6875rem] gap-2 rounded-xl px-2 cursor-pointer select-none text-xs items-center text-start"
+								class="flex flex-1 min-w-0 h-8 gap-2 rounded-xl px-2 cursor-pointer select-none text-xs items-center text-start"
 								type="button"
 								on:click={() => {
 									show = false;
@@ -243,7 +243,7 @@
 					<div class="user-menu-status">
 						<button
 							role="menuitem"
-							class="w-full h-[1.6875rem] gap-2 rounded-xl px-2 hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none text-xs flex items-center text-start"
+							class="w-full h-8 gap-2 rounded-xl px-2 hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none text-xs flex items-center text-start"
 							type="button"
 							on:click={() => {
 								show = false;
@@ -260,7 +260,7 @@
 			{/if}
 
 			{#if profile}
-				<hr class="border-base-50/30 dark:border-base-800/30 my-0.5 mx-1 p-0" />
+				<hr class="border-base-100 dark:border-base-800/70 my-1 mx-1.5 p-0" />
 			{/if}
 
 			{#if $user?.role === 'admin' || $user?.permissions?.workspace?.models || $user?.permissions?.workspace?.knowledge || $user?.permissions?.workspace?.prompts || $user?.permissions?.workspace?.tools || $user?.permissions?.workspace?.skills}
@@ -271,7 +271,7 @@
 						role="menuitem"
 						href="/workspace"
 						draggable="false"
-						class="flex flex-1 min-w-0 h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
+						class="flex flex-1 min-w-0 h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
 						on:click={async (e) => {
 							if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
 							e.preventDefault();
@@ -324,7 +324,7 @@
 						role="menuitem"
 						href="/notes"
 						draggable="false"
-						class="flex flex-1 min-w-0 h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
+						class="flex flex-1 min-w-0 h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
 						on:click={async (e) => {
 							if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
 							e.preventDefault();
@@ -377,7 +377,7 @@
 						role="menuitem"
 						href="/calendar"
 						draggable="false"
-						class="flex flex-1 min-w-0 h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
+						class="flex flex-1 min-w-0 h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
 						on:click={async (e) => {
 							if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
 							e.preventDefault();
@@ -430,7 +430,7 @@
 						role="menuitem"
 						href="/automations"
 						draggable="false"
-						class="flex flex-1 min-w-0 h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
+						class="flex flex-1 min-w-0 h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
 						on:click={async (e) => {
 							if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
 							e.preventDefault();
@@ -483,7 +483,7 @@
 						role="menuitem"
 						href="/tasks"
 						draggable="false"
-						class="flex flex-1 min-w-0 h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
+						class="flex flex-1 min-w-0 h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
 						on:click={async (e) => {
 							if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
 							e.preventDefault();
@@ -536,7 +536,7 @@
 						role="menuitem"
 						href="/playground"
 						draggable="false"
-						class="flex flex-1 min-w-0 h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
+						class="flex flex-1 min-w-0 h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] cursor-pointer select-none"
 						on:click={async (e) => {
 							if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
 							e.preventDefault();
@@ -582,7 +582,7 @@
 			{/if}
 
 			{#if help}
-				<hr class="border-base-50/30 dark:border-base-800/30 my-0.5 mx-1 p-0" />
+				<hr class="border-base-100 dark:border-base-800/70 my-1 mx-1.5 p-0" />
 
 				<!-- {$i18n.t('Help')} -->
 
@@ -592,7 +592,7 @@
 						href="https://docs.openwebui.com"
 						target="_blank"
 						draggable="false"
-						class="flex h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
+						class="flex h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
 						id="chat-share-button"
 						on:click={() => {
 							show = false;
@@ -610,7 +610,7 @@
 						href="https://github.com/open-webui/open-webui/releases"
 						target="_blank"
 						draggable="false"
-						class="flex h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
+						class="flex h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
 						id="chat-share-button"
 						on:click={() => {
 							show = false;
@@ -625,7 +625,7 @@
 
 				<button
 					role="menuitem"
-					class="flex h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
+					class="flex h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
 					type="button"
 					id="chat-share-button"
 					on:click={async () => {
@@ -649,14 +649,14 @@
 			<!-- The sidebar's section checklist: the way back once every section is hidden. -->
 			<slot name="sidebar" />
 
-			<hr class="border-base-50/30 dark:border-base-800/30 my-0.5 mx-1 p-0" />
+			<hr class="border-base-100 dark:border-base-800/70 my-1 mx-1.5 p-0" />
 
 			{#if role === 'admin'}
 				<a
 					role="menuitem"
 					href="/settings/admin/users"
 					draggable="false"
-					class="flex h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
+					class="flex h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
 					on:click={async (e) => {
 						if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) {
 							return;
@@ -679,7 +679,7 @@
 
 			<button
 				role="menuitem"
-				class="flex h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
+				class="flex h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
 				type="button"
 				on:click={async () => {
 					show = false;
@@ -701,7 +701,7 @@
 
 			<button
 				role="menuitem"
-				class="flex h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
+				class="flex h-8 items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition cursor-pointer select-none"
 				type="button"
 				on:click={async () => {
 					const { hasChatViewDrafts } = await import('$lib/stores/chatViewStates');
