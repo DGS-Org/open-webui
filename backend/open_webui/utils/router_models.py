@@ -4,6 +4,7 @@ import random
 import re
 
 from fastapi import HTTPException
+from open_webui.chatdgs import roteador as chatdgs_roteador
 from open_webui.models.access_grants import AccessGrants
 from open_webui.models.config import Config
 from open_webui.models.models import ModelForm, ModelMeta, ModelParams, Models
@@ -79,6 +80,11 @@ async def score_routes_with_decisions(
 
 
 async def resolve_router_model(request, model_id: str, form_data: dict, user) -> tuple[str, str | None]:
+    # ChatDGS: modelo virtual "ChatDGS Auto" (só com CHATDGS_ROTEADOR=true).
+    chatdgs_model_id = await chatdgs_roteador.resolver(request, model_id, form_data)
+    if chatdgs_model_id:
+        return chatdgs_model_id, None
+
     router_model = await get_router_model(model_id)
     if not router_model:
         raise HTTPException(status_code=404, detail='Model not found')

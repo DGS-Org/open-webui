@@ -4,6 +4,7 @@ import logging
 import sys
 
 from fastapi import Request
+from open_webui.chatdgs import roteador as chatdgs_roteador
 from open_webui.config import BYPASS_ADMIN_ACCESS_CONTROL
 from open_webui.env import BYPASS_MODEL_ACCESS_CONTROL, ENABLE_FUNCTIONS, GLOBAL_LOG_LEVEL, REDIS_KEY_PREFIX
 from open_webui.events import EVENTS, publish_event
@@ -182,6 +183,8 @@ async def get_all_models(request, refresh: bool = False, user: UserModel = None)
         }
         for model in config.get('router.models') or []
     ]
+    # ChatDGS: modelo virtual "ChatDGS Auto" (lista vazia sem CHATDGS_ROTEADOR=true).
+    models = models + await chatdgs_roteador.modelos_virtuais()
 
     # One query per type: the global sets are subsets of the active sets, so
     # deriving them from the same rows halves the function-table queries.
