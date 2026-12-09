@@ -106,9 +106,7 @@
 				// LICENSE covers these Open WebUI splash logo assets.
 				// Do not alter, remove, obscure, or replace them except as LICENSE permits:
 				// https://docs.openwebui.com/license.
-				const preloadHref = document.documentElement.classList.contains('dark')
-					? '/static/chatdgs-animada.svg'
-					: '/static/chatdgs-animada.svg';
+				const preloadHref = '/static/chatdgs-animada.svg';
 				const preload = document.createElement('link');
 				preload.rel = 'preload';
 				preload.as = 'image';
@@ -130,18 +128,16 @@
 						applyThemeColors();
 					}
 				});
-				const isDarkMode = document.documentElement.classList.contains('dark');
-
 				const logo = document.createElement('img');
 				logo.id = 'logo';
 				logo.style =
-					'position: absolute; width: auto; height: 6rem; top: 44%; left: 50%; transform: translateX(-50%); display:block;';
+					'position: absolute; width: min(18rem, 70vw); height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); display:block;';
 				logo.loading = 'eager';
 				logo.fetchPriority = 'high';
 				// LICENSE covers this Open WebUI splash logo.
 				// Do not alter, remove, obscure, or replace it except as LICENSE permits:
 				// https://docs.openwebui.com/license.
-				logo.src = isDarkMode ? '/static/chatdgs-animada.svg' : '/static/chatdgs-animada.svg';
+				logo.src = preloadHref;
 				logo.alt = '';
 
 				document.addEventListener('DOMContentLoaded', function () {

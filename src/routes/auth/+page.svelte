@@ -50,15 +50,15 @@
 
 	let submitting = false;
 
-	const labelClass = 'mb-1 block text-xs text-base-800 dark:text-base-200';
+	const labelClass = 'mb-1.5 block text-xs font-medium text-base-700 dark:text-base-300';
 	const inputClass =
-		'h-7 w-full rounded-lg border border-base-100/50 bg-base-50/40 px-2 text-xs text-base-700 outline-hidden transition-colors placeholder:text-base-300 focus:border-blue-400 dark:border-base-0/[0.04] dark:bg-base-0/[0.03] dark:text-base-300 dark:placeholder:text-base-700 dark:focus:border-blue-500';
+		'h-9 w-full rounded-lg border border-base-100/50 bg-base-50/40 px-3 text-sm text-base-700 outline-hidden transition-colors placeholder:text-base-300 focus:border-blue-400 dark:border-base-0/[0.04] dark:bg-base-0/[0.03] dark:text-base-300 dark:placeholder:text-base-700 dark:focus:border-blue-500';
 	const primaryButtonClass =
-		'flex h-7 w-full items-center justify-center gap-1.5 rounded-lg bg-base-900 px-2.5 text-xs font-normal text-base-0 transition hover:bg-base-1000 aria-disabled:opacity-60 dark:bg-base-100 dark:text-base-900 dark:hover:bg-base-0';
+		'flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-base-900 px-3 text-sm font-medium text-base-0 transition hover:bg-base-1000 aria-disabled:opacity-60 dark:bg-base-100 dark:text-base-900 dark:hover:bg-base-0';
 	const secondaryButtonClass =
-		'flex h-7 w-full items-center justify-center gap-2 rounded-lg bg-base-100 px-2.5 text-xs font-normal text-base-800 transition hover:bg-base-100/70 dark:bg-base-850 dark:text-base-0 dark:hover:bg-base-850/60';
+		'flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-base-100 px-3 text-sm font-normal text-base-800 transition hover:bg-base-100/70 dark:bg-base-850 dark:text-base-0 dark:hover:bg-base-850/60';
 	const linkClass =
-		'text-base-800 transition-colors hover:text-base-900 dark:text-base-200 dark:hover:text-base-0';
+		'font-medium text-base-800 underline-offset-2 transition-colors hover:text-base-900 hover:underline dark:text-base-200 dark:hover:text-base-0';
 
 	const setSessionUser = async (sessionUser, redirectPath: string | null = null) => {
 		if (sessionUser) {
@@ -312,12 +312,12 @@
 				{:else}
 					<div class="my-auto flex flex-col justify-center items-center">
 						<div id="auth-login-card" class="my-auto w-full sm:max-w-xs">
-							<div class="flex w-full justify-center mb-6">
+							<div class="flex w-full justify-center mb-4">
 								<img
 									id="logo"
 									crossorigin="anonymous"
 									src="{WEBUI_BASE_URL}/static/chatdgs-animada.svg"
-									class="block mx-auto w-72 max-w-full h-auto"
+									class="block w-60 max-w-full h-auto"
 									alt="{$WEBUI_NAME} logo"
 								/>
 							</div>
@@ -328,10 +328,21 @@
 									submitHandler();
 								}}
 							>
-								<div>
+								<div class="text-center">
+									<h1 class="text-lg font-medium tracking-tight">
+										{#if $config?.onboarding ?? false}
+											{$i18n.t('Create Admin Account')}
+										{:else if mode === 'ldap'}
+											{$i18n.t('Continue with LDAP')}
+										{:else if mode === 'signin'}
+											{$i18n.t('Sign in')}
+										{:else}
+											{$i18n.t('Create Account')}
+										{/if}
+									</h1>
 
 									{#if $config?.onboarding ?? false}
-										<p class="mt-1 text-[0.6875rem] text-base-500 dark:text-base-400">
+										<p class="mt-1.5 text-xs text-base-500 dark:text-base-400">
 											{$WEBUI_NAME}
 											{$i18n.t(
 												'does not make any external connections, and your data stays securely on your locally hosted server.'
@@ -341,7 +352,7 @@
 								</div>
 
 								{#if $config?.features.enable_login_form || $config?.features.enable_ldap || form}
-									<div class="mt-5 flex flex-col gap-2.5">
+									<div class="mt-6 flex flex-col gap-3.5">
 										{#if mode === 'signup'}
 											<div>
 												<label for="name" class={labelClass}>{$i18n.t('Name')}</label>
@@ -395,6 +406,8 @@
 											<label for="password" class={labelClass}>{$i18n.t('Password')}</label>
 											<SensitiveInput
 												variant="settings"
+												outerClassName="flex flex-1 h-9! px-3!"
+												inputClassName="text-sm!"
 												bind:value={password}
 												type="password"
 												id="password"
@@ -413,6 +426,8 @@
 												>
 												<SensitiveInput
 													variant="settings"
+													outerClassName="flex flex-1 h-9! px-3!"
+													inputClassName="text-sm!"
 													bind:value={confirmPassword}
 													type="password"
 													id="confirm-password"
@@ -427,7 +442,7 @@
 									</div>
 
 									<button
-										class="mt-5 {primaryButtonClass}"
+										class="mt-6 {primaryButtonClass}"
 										type="submit"
 										aria-disabled={submitting}
 									>
@@ -451,16 +466,16 @@
 							{#if Object.keys($config?.oauth?.providers ?? {}).length > 0}
 								{#if $config?.features.enable_login_form || $config?.features.enable_ldap || form}
 									<div
-										class="my-4 flex items-center gap-3 text-[0.6875rem] text-base-400 dark:text-base-500"
+										class="my-5 flex items-center gap-3 text-xs text-base-400 dark:text-base-500"
 									>
 										<hr class="flex-1 h-px border-0 bg-base-100/50 dark:bg-base-0/[0.04]" />
 										{$i18n.t('or')}
 										<hr class="flex-1 h-px border-0 bg-base-100/50 dark:bg-base-0/[0.04]" />
 									</div>
 								{:else}
-									<div class="mt-5" />
+									<div class="mt-6" />
 								{/if}
-								<div class="flex flex-col gap-1.5">
+								<div class="flex flex-col gap-2">
 									{#if $config?.oauth?.providers?.google}
 										<button
 											class={secondaryButtonClass}
@@ -471,7 +486,7 @@
 											<svg
 												xmlns="http://www.w3.org/2000/svg"
 												viewBox="0 0 48 48"
-												class="size-3.5 shrink-0"
+												class="size-4 shrink-0"
 												aria-hidden="true"
 											>
 												<path
@@ -501,7 +516,7 @@
 											<svg
 												xmlns="http://www.w3.org/2000/svg"
 												viewBox="0 0 21 21"
-												class="size-3.5 shrink-0"
+												class="size-4 shrink-0"
 												aria-hidden="true"
 											>
 												<rect x="1" y="1" width="9" height="9" fill="#f25022" /><rect
@@ -532,7 +547,7 @@
 											<svg
 												xmlns="http://www.w3.org/2000/svg"
 												viewBox="0 0 24 24"
-												class="size-3.5 shrink-0"
+												class="size-4 shrink-0"
 												aria-hidden="true"
 											>
 												<path
@@ -556,7 +571,7 @@
 												viewBox="0 0 24 24"
 												stroke-width="1.5"
 												stroke="currentColor"
-												class="size-3.5 shrink-0"
+												class="size-4 shrink-0"
 												aria-hidden="true"
 											>
 												<path
@@ -587,7 +602,7 @@
 							{/if}
 
 							<div
-								class="mt-4 flex flex-col items-center gap-1.5 text-[0.6875rem] text-base-500 dark:text-base-400"
+								class="mt-6 flex flex-col items-center gap-2 text-xs text-base-500 dark:text-base-400"
 							>
 								{#if ($config?.features.enable_login_form || $config?.features.enable_ldap || form) && mode !== 'ldap' && $config?.features.enable_signup && !($config?.onboarding ?? false)}
 									<div>
@@ -624,8 +639,8 @@
 							</div>
 						</div>
 						{#if $config?.metadata?.login_footer}
-							<div class="max-w-3xl mx-auto text-center">
-								<div class="mt-2 text-[0.6875rem] text-base-500 dark:text-base-400 marked">
+							<div class="w-full max-w-3xl mx-auto px-4 pb-2 text-center">
+								<div class="mt-6 text-xs text-base-500 dark:text-base-400 marked">
 									{@html DOMPurify.sanitize(marked($config?.metadata?.login_footer))}
 								</div>
 							</div>

@@ -1743,16 +1743,19 @@
 				>
 					<a
 						href="/"
-						class="flex min-w-0 flex-1 items-center px-1.5 py-1 no-drag-region"
+						class="flex h-8.5 min-w-0 flex-1 items-center rounded-xl ps-1 no-drag-region"
 						draggable="false"
 						aria-label={$i18n.t('New Chat')}
 						on:click={newChatHandler}
 					>
+						<!-- The SVG has ~14% transparent padding top/bottom, so a 40px image
+						     shows ~29px of logo and still fits the 34px header row. -->
 						<img
 							crossorigin="anonymous"
 							src="{WEBUI_BASE_URL}/static/chatdgs-animada.svg"
-							class="h-12 w-auto max-w-full"
-							alt="{$WEBUI_NAME}"
+							class="h-10 w-auto max-w-full shrink-0 -my-1"
+							alt={$WEBUI_NAME}
+							draggable="false"
 						/>
 					</a>
 					<div class="flex shrink-0 items-center gap-px">
